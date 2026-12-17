@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cilios dluxo — Studio de Cílios no Bairro de Fátima, Fortaleza | Agende seu horário</title>
+<meta name="description" content="Cilios dluxo — studio de cílios no Bairro de Fátima, Fortaleza/CE. Volume Brasileiro, Fio a Fio, Mega Volume e manutenção. Veja os serviços e agende seu horário pelo WhatsApp.">
+<meta name="theme-color" content="#140d0a">
+<style>
+  :root{
+    --preto:#140d0a;
+    --preto-2:#201511;
+    --cinza:#33241c;
+    --rose:#c49a68;
+    --rose-claro:#eed3ae;
+    --branco:#faf6ef;
+    --cinza-texto:#c9b8a6;
+    --verde-wa:#25d366;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;
+    background:var(--preto);
+    color:var(--branco);
+    line-height:1.55;
+    padding-bottom:84px;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{max-width:960px;margin:0 auto;padding:0 18px}
+
+  /* ---------- TOPO / HERO ---------- */
+  header{
+    background:
+      radial-gradient(ellipse at top, rgba(196,154,104,.20), transparent 55%),
+      linear-gradient(180deg,#261811 0%, var(--preto) 100%);
+    border-bottom:2px solid var(--rose);
+    text-align:center;
+    padding:44px 18px 34px;
+  }
+  .logo-simbolo{
+    width:84px;height:84px;margin:0 auto 14px;
+    border:2px solid var(--rose);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:40px;background:rgba(196,154,104,.08);
+  }
+  header h1{
+    font-size:2.1rem;letter-spacing:2px;
+    color:var(--branco);font-weight:800;
+  }
+  header h1 span{color:var(--rose)}
+  .slogan{color:var(--cinza-texto);font-size:1rem;margin-top:6px}
+  .selo-bairro{
+    display:inline-block;margin-top:14px;padding:5px 14px;
+    border:1px solid var(--rose);border-radius:999px;
+    color:var(--rose-claro);font-size:.85rem;letter-spacing:1px;text-transform:uppercase;
+  }
+  .cta-hero{
+    display:inline-block;margin-top:22px;background:var(--rose);color:#22100c;
+    font-weight:700;padding:13px 30px;border-radius:8px;font-size:1.05rem;
+    box-shadow:0 4px 18px rgba(196,154,104,.35);
+  }
+  .cta-hero:active{transform:scale(.98)}
+
+  /* ---------- SEÇÕES ---------- */
+  section{padding:36px 0 8px}
+  h2{
+    font-size:1.45rem;text-transform:uppercase;letter-spacing:1.5px;
+    color:var(--branco);margin-bottom:6px;
+  }
+  h2::after{
+    content:"";display:block;width:56px;height:3px;background:var(--rose);margin-top:8px;border-radius:2px;
+  }
+  .sub{color:var(--cinza-texto);font-size:.95rem;margin-bottom:20px}
+
+  /* ---------- SERVIÇOS ---------- */
+  .servico{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    background:var(--preto-2);border:1px solid var(--cinza);border-left:4px solid var(--rose);
+    border-radius:10px;padding:16px 18px;margin-bottom:12px;cursor:pointer;
+    transition:border-color .15s, background .15s;
+  }
+  .servico:hover{background:#241812}
+  .servico.selecionado{border-color:var(--rose);background:#261811}
+  .servico .info h3{font-size:1.08rem;color:var(--branco)}
+  .servico .info p{color:var(--cinza-texto);font-size:.88rem}
+  .servico .preco{
+    font-size:1.25rem;font-weight:800;color:var(--rose-claro);white-space:nowrap;
+  }
+  .radio{
+    width:20px;height:20px;border:2px solid var(--cinza-texto);border-radius:50%;
+    flex-shrink:0;position:relative;
+  }
+  .servico.selecionado .radio{border-color:var(--rose)}
+  .servico.selecionado .radio::after{
+    content:"";position:absolute;inset:3px;border-radius:50%;background:var(--rose);
+  }
+
+  /* ---------- AGENDAMENTO ---------- */
+  .box-agenda{
+    background:var(--preto-2);border:1px solid var(--cinza);border-radius:12px;padding:20px 18px;
+  }
+  label{display:block;font-size:.9rem;color:var(--cinza-texto);margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input,select{
+    width:100%;padding:12px;border-radius:8px;border:1px solid var(--cinza);
+    background:#140d0a;color:var(--branco);font-size:1rem;
+  }
+  input:focus,select:focus{outline:2px solid var(--rose);border-color:var(--rose)}
+  .btn-agendar{
+    display:block;width:100%;margin-top:20px;background:var(--verde-wa);color:#062b16;
+    font-weight:800;font-size:1.08rem;text-align:center;padding:15px;border-radius:10px;border:none;cursor:pointer;
+  }
+  .btn-agendar:active{transform:scale(.99)}
+  .aviso-agenda{color:var(--cinza-texto);font-size:.83rem;text-align:center;margin-top:10px}
+
+  /* ---------- GALERIA (placeholder) ---------- */
+  .galeria{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+  }
+  .foto-slot{
+    aspect-ratio:4/3;border:2px dashed #5f4632;border-radius:10px;
+    background:linear-gradient(145deg,#20140d,#140d0a);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+    color:#b39a7d;font-size:.85rem;text-align:center;padding:10px;
+  }
+  .foto-slot .icone{font-size:30px;color:var(--rose)}
+
+  /* ---------- MAPA ---------- */
+  .mapa-wrap{border-radius:12px;overflow:hidden;border:1px solid var(--cinza)}
+  .mapa-wrap iframe{width:100%;height:300px;border:0;display:block}
+  .endereco-box{
+    background:var(--preto-2);border:1px solid var(--cinza);border-radius:10px;
+    padding:16px 18px;margin-top:14px;font-size:.98rem;
+  }
+  .endereco-box strong{color:var(--rose-claro)}
+  .btn-rota{
+    display:inline-block;margin-top:10px;border:1px solid var(--rose);color:var(--rose-claro);
+    padding:9px 18px;border-radius:8px;font-weight:600;font-size:.95rem;
+  }
+
+  /* ---------- RODAPÉ ---------- */
+  footer{
+    margin-top:44px;border-top:1px solid var(--cinza);
+    padding:26px 18px 10px;text-align:center;color:var(--cinza-texto);font-size:.9rem;
+  }
+  footer .nome{color:var(--branco);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+  footer a{color:var(--rose-claro)}
+
+  /* ---------- WHATSAPP FLUTUANTE ---------- */
+  .wa-float{
+    position:fixed;right:16px;bottom:16px;z-index:50;
+    width:60px;height:60px;border-radius:50%;background:var(--verde-wa);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 20px rgba(0,0,0,.5);
+  }
+  .wa-float svg{width:32px;height:32px;fill:#fff}
+  .wa-float:active{transform:scale(.95)}
+
+  @media (min-width:640px){
+    header h1{font-size:2.7rem}
+    .galeria{grid-template-columns:repeat(4,1fr)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HERO ================= -->
+<header>
+  <div class="logo-simbolo">✨</div>
+  <h1>Cilios <span>dluxo</span></h1>
+  <p class="slogan">Realce seu olhar com cílios perfeitos, do jeitinho que você ama.</p>
+  <div class="selo-bairro">✨ Studio de Cílios · Bairro de Fátima — Fortaleza</div>
+  <br>
+  <a class="cta-hero" href="#agendar">📅 Agendar meu horário</a>
+</header>
+
+<div class="container">
+
+  <!-- ================= SERVIÇOS ================= -->
+  <section id="servicos">
+    <h2>Serviços</h2>
+    <p class="sub">Toque num serviço pra já deixar ele escolhido no agendamento aqui embaixo. 👇</p>
+
+    <div class="servico selecionado" data-servico="Volume Brasileiro" data-preco="R$ 130" onclick="selecionarServico(this)">
+      <div class="radio"></div>
+      <div class="info" style="flex:1">
+        <h3>💖 Volume Brasileiro</h3>
+        <p>Volume e curvatura com leveza — o queridinho das clientes.</p>
+      </div>
+      <div class="preco">R$ 130</div>
+    </div>
+
+    <div class="servico" data-servico="Fio a Fio Clássico" data-preco="R$ 110" onclick="selecionarServico(this)">
+      <div class="radio"></div>
+      <div class="info" style="flex:1">
+        <h3>👁️ Fio a Fio Clássico</h3>
+        <p>Um fio sintético por fio natural: efeito rímel, super natural.</p>
+      </div>
+      <div class="preco">R$ 110</div>
+    </div>
+
+    <div class="servico" data-servico="Mega Volume" data-preco="R$ 160" onclick="selecionarServico(this)">
+      <div class="radio"></div>
+      <div class="info" style="flex:1">
+        <h3>✨ Mega Volume</h3>
+        <p>Fans volumosos pra um olhar marcante e glamouroso.</p>
+      </div>
+      <div class="preco">R$ 160</div>
+    </div>
+
+    <div class="servico" data-servico="Manutenção (15–20 dias)" data-preco="R$ 80" onclick="selecionarServico(this)">
+      <div class="radio"></div>
+      <div class="info" style="flex:1">
+        <h3>🌸 Manutenção (15–20 dias)</h3>
+        <p>Reposição dos fios que caíram pra manter o volume sempre em dia.</p>
+      </div>
+      <div class="preco">R$ 80</div>
+    </div>
+
+    <div class="servico" data-servico="Remoção" data-preco="R$ 30" onclick="selecionarServico(this)">
+      <div class="radio"></div>
+      <div class="info" style="flex:1">
+        <h3>🦋 Remoção</h3>
+        <p>Remoção segura dos fios, sem danificar seus cílios naturais.</p>
+      </div>
+      <div class="preco">R$ 30</div>
+    </div>
+  </section>
+
+  <!-- ================= AGENDAMENTO ================= -->
+  <section id="agendar">
+    <h2>Agende seu horário</h2>
+    <p class="sub">Escolha o serviço, o dia e a hora — a confirmação cai direto no nosso WhatsApp. 📲</p>
+
+    <div class="box-agenda">
+      <label for="campo-servico">Serviço</label>
+      <select id="campo-servico">
+        <option value="Volume Brasileiro — R$ 130" selected>Volume Brasileiro — R$ 130</option>
+        <option value="Fio a Fio Clássico — R$ 110">Fio a Fio Clássico — R$ 110</option>
+        <option value="Mega Volume — R$ 160">Mega Volume — R$ 160</option>
+        <option value="Manutenção (15–20 dias) — R$ 80">Manutenção (15–20 dias) — R$ 80</option>
+        <option value="Remoção — R$ 30">Remoção — R$ 30</option>
+      </select>
+
+      <label for="campo-nome">Seu nome</label>
+      <input type="text" id="campo-nome" placeholder="Ex.: Maria Silva" autocomplete="name">
+
+      <label for="campo-data">Dia</label>
+      <input type="date" id="campo-data">
+
+      <label for="campo-hora">Horário</label>
+      <select id="campo-hora">
+        <option value="">Selecione…</option>
+        <option>08:00</option><option>09:00</option><option>10:00</option>
+        <option>11:00</option><option>13:00</option><option>14:00</option>
+        <option>15:00</option><option>16:00</option><option>17:00</option>
+        <option>18:00</option><option>19:00</option>
+      </select>
+
+      <button class="btn-agendar" onclick="confirmarAgendamento()">✅ Confirmar pelo WhatsApp</button>
+      <p class="aviso-agenda">Sem compromisso: você confirma os detalhes direto com o studio na conversa.</p>
+    </div>
+  </section>
+
+  <!-- ================= GALERIA ================= -->
+  <section id="galeria">
+    <h2>Nosso espaço</h2>
+    <p class="sub">Conheça o studio e alguns dos nossos trabalhos.</p>
+    <div class="galeria">
+      <div class="foto-slot"><div class="icone">📸</div>Foto do studio<br>(em breve)</div>
+      <div class="foto-slot"><div class="icone">✨</div>Foto dos trabalhos<br>(em breve)</div>
+      <div class="foto-slot"><div class="icone">👁️</div>Antes e depois<br>(em breve)</div>
+      <div class="foto-slot"><div class="icone">💖</div>Foto das clientes<br>(em breve)</div>
+    </div>
+  </section>
+
+  <!-- ================= ONDE ESTAMOS ================= -->
+  <section id="onde-estamos">
+    <h2>Onde estamos</h2>
+    <p class="sub">No Bairro de Fátima, em Fortaleza. Vem realçar seu olhar! 📍</p>
+    <div class="mapa-wrap">
+      <iframe title="Mapa — Cilios dluxo, Bairro de Fátima, Fortaleza/CE"
+        src="https://www.google.com/maps?q=Bairro+de+F%C3%A1tima,+Fortaleza+-+CE&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="endereco-box">
+      <strong>📍 Endereço:</strong> Bairro de Fátima — Fortaleza/CE<br>
+      <strong>📲 WhatsApp:</strong> <a href="https://wa.me/5585997186576" target="_blank" rel="noopener">(85) 99718-6576</a><br>
+      <a class="btn-rota" href="https://www.google.com/maps/dir/?api=1&destination=Bairro+de+F%C3%A1tima,+Fortaleza+-+CE" target="_blank" rel="noopener">🗺️ Traçar rota até aqui</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <p class="nome">Cilios dluxo</p>
+  <p>Bairro de Fátima — Fortaleza/CE</p>
+  <p>WhatsApp: <a href="https://wa.me/5585997186576" target="_blank" rel="noopener">(85) 99718-6576</a></p>
+  <p>Instagram: <a href="https://www.instagram.com/ciliosdluxo" target="_blank" rel="noopener">@ciliosdluxo</a></p>
+  <p style="margin-top:10px;font-size:.8rem">© 2026 Cilios dluxo. Todos os direitos reservados.</p>
+</footer>
+
+<!-- ================= WHATSAPP FLUTUANTE ================= -->
+<a class="wa-float" href="https://wa.me/5585997186576?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cilios%20dluxo%20e%20quero%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><path d="M16 3C9.4 3 4 8.3 4 14.9c0 2.4.7 4.6 2 6.5L4 29l7.8-2c1.3.7 2.7 1 4.2 1 6.6 0 12-5.3 12-11.9S22.6 3 16 3zm0 21.8c-1.3 0-2.6-.4-3.7-1l-.3-.2-4.6 1.2 1.2-4.5-.2-.3c-.8-1.3-1.3-2.9-1.3-4.5C7.1 9.6 11 5.7 16 5.7S24.9 9.6 24.9 14.9 21 24.8 16 24.8zm5.2-6.6c-.3-.1-1.7-.8-1.9-.9-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.8-2-1.5-.5-.6-.9-1.2-1-1.4-.1-.2 0-.4.1-.5l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.1c-.2-.6-.5-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.7 1.8-1.4.3-.7.3-1.3.2-1.4-.1-.1-.2-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+  var servicoAtual = { nome: "Volume Brasileiro", preco: "R$ 130" };
+
+  function selecionarServico(el){
+    document.querySelectorAll('.servico').forEach(function(s){ s.classList.remove('selecionado'); });
+    el.classList.add('selecionado');
+    servicoAtual = { nome: el.dataset.servico, preco: el.dataset.preco };
+    document.getElementById('campo-servico').value = el.dataset.servico + " — " + el.dataset.preco;
+  }
+
+  document.getElementById('campo-servico').addEventListener('change', function(){
+    var partes = this.value.split(' — ');
+    servicoAtual = { nome: partes[0], preco: partes[1] || '' };
+    document.querySelectorAll('.servico').forEach(function(s){
+      s.classList.toggle('selecionado', s.dataset.servico === partes[0]);
+    });
+  });
+
+  // Data mínima = hoje
+  var hoje = new Date();
+  var iso = hoje.toISOString().split('T')[0];
+  document.getElementById('campo-data').min = iso;
+  document.getElementById('campo-data').value = iso;
+
+  function confirmarAgendamento(){
+    var nome = document.getElementById('campo-nome').value.trim();
+    var data = document.getElementById('campo-data').value;
+    var hora = document.getElementById('campo-hora').value;
+
+    if(!hora){ alert('Escolha um horário pra continuar. 🙂'); return; }
+
+    var dataBR = data ? data.split('-').reverse().join('/') : '';
+    var msg = "Olá! Vim pelo site da *Cilios dluxo* e quero agendar:\n"
+      + "✨ Serviço: " + servicoAtual.nome + " (" + servicoAtual.preco + ")\n"
+      + (nome ? "🙋‍♀️ Nome: " + nome + "\n" : "")
+      + "📅 Dia: " + dataBR + "\n"
+      + "🕐 Horário: " + hora + "\n"
+      + "Pode confirmar pra mim? Obrigada!";
+
+    window.open("https://wa.me/5585997186576?text=" + encodeURIComponent(msg), "_blank");
+  }
+</script>
+
+</body>
+</html>
